@@ -1,0 +1,31 @@
+name: iOS Simulator build
+on: [push]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest stable Xcode
+        run: bash .github/scripts/select-xcode.sh
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build for iOS Simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          xcodebuild -project TaviAR.xcodeproj -scheme TaviAR -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData TAVI_BUILD_NUMBER="$GITHUB_RUN_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/ios-build.log
+      - name: Upload failed build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-log
+          path: build/ios-build.log
+          if-no-files-found: ignore

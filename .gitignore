@@ -1,0 +1,12 @@
+.DS_Store
+.build/
+*.xcodeproj/
+DerivedData/
+Generated/
+build/
+*.xcarchive/
+*.ipa
+*.p8
+ExportOptions.plist
+__pycache__/
+*.pyc

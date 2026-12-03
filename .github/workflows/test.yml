@@ -1,0 +1,17 @@
+name: Portable tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  alignkit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test AlignKit
+        run: swift test --package-path Packages/AlignKit
+      - name: Test server double
+        run: node --test Tests/server.test.mjs

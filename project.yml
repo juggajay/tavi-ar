@@ -1,0 +1,60 @@
+name: TaviAR
+options:
+  minimumXcodeGenVersion: 2.38.0
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  AlignKit:
+    path: Packages/AlignKit
+settings:
+  base:
+    # Swift language mode is 5; use a Swift 5.9+ toolchain (Xcode 15+).
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    PRODUCT_BUNDLE_IDENTIFIER: app.tavi.ar.placeholder
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "$(TAVI_BUILD_NUMBER)"
+    TAVI_BUILD_NUMBER: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+targets:
+  TaviAR:
+    type: application
+    platform: iOS
+    sources:
+      - path: TaviAR
+    dependencies:
+      - package: AlignKit
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Tavi AR
+        NSCameraUsageDescription: Use the camera to place your frame on the real floor.
+        NSLocalNetworkUsageDescription: Open models from Tavi on your private network.
+        NSPhotoLibraryAddUsageDescription: Save a photo of your frame in Photos.
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        CFBundleURLTypes:
+          - CFBundleURLName: Tavi AR model links
+            CFBundleURLSchemes:
+              - taviar
+        UIRequiredDeviceCapabilities:
+          - arkit
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations: {}
+schemes:
+  TaviAR:
+    build:
+      targets:
+        TaviAR: all
+    run:
+      config: Debug
+    archive:
+      config: Release
