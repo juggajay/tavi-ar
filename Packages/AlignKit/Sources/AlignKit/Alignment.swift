@@ -20,7 +20,7 @@ public struct PointPair: Sendable {
     public init(id: String, model: Vec3, world: Vec3) { self.id = id; self.model = model; self.world = world }
 }
 
-public struct Alignment: Sendable {
+public struct Fit: Sendable {
     public var yaw: Double
     public var translation: Vec3
     public let residuals: [Double]
@@ -50,7 +50,7 @@ public enum AlignmentError: Error, LocalizedError, Equatable {
 }
 
 public enum AlignmentSolver {
-    public static func solve(_ pairs: [PointPair], relativeTolerance: Double = 0.05, absoluteTolerance: Double = 0.15) throws -> Alignment {
+    public static func solve(_ pairs: [PointPair], relativeTolerance: Double = 0.05, absoluteTolerance: Double = 0.15) throws -> Fit {
         guard (2...8).contains(pairs.count) else { throw AlignmentError.pointCount }
         guard pairs.allSatisfy({ $0.model.isFinite && $0.world.isFinite }),
               relativeTolerance.isFinite, absoluteTolerance.isFinite,
@@ -79,10 +79,10 @@ public enum AlignmentSolver {
             cross += m.z * w.x - m.x * w.z
         }
         guard hypot(dot, cross) > 1e-10 else { throw AlignmentError.noHeading }
-        var result = Alignment(yaw: atan2(cross, dot), translation: .zero, residuals: [], rmsError: 0)
+        var result = Fit(yaw: atan2(cross, dot), translation: .zero, residuals: [], rmsError: 0)
         result.translation = wc - result.rotate(mc)
         let residuals = pairs.map { (result.apply($0.model) - $0.world).length }
-        return Alignment(yaw: result.yaw, translation: result.translation, residuals: residuals,
+        return Fit(yaw: result.yaw, translation: result.translation, residuals: residuals,
                          rmsError: sqrt(residuals.reduce(0) { $0 + $1 * $1 } / count))
     }
 }

@@ -13,7 +13,7 @@ final class AppModel: ObservableObject {
     @Published var tracking = "Move the phone slowly to find the floor."
     @Published var hasFloor = false
     @Published var pointIndex = 0
-    @Published var fit: Alignment?
+    @Published var fit: Fit?
     @Published var checkMiss: Double?
     @Published var adjusting = false
     @Published var occlusion = false { didSet { updateOcclusion() } }

@@ -7,7 +7,7 @@ extension Vec3 {
     var floatVector: SIMD3<Float> { SIMD3(Float(x), Float(y), Float(z)) }
 }
 
-extension Alignment {
+extension Fit {
     var realityTransform: Transform {
         Transform(scale: SIMD3(repeating: 1), rotation: simd_quatf(angle: Float(yaw), axis: SIMD3(0, 1, 0)),
                   translation: translation.floatVector)
